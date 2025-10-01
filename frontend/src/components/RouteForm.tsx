@@ -3,7 +3,6 @@ import {
   Box,
   Button,
   TextField,
-  Typography,
   Paper,
   CircularProgress
 } from '@mui/material';
@@ -76,12 +75,17 @@ export const RouteForm: React.FC<RouteFormProps> = ({ onSubmit, isLoading }) => 
   };
 
   return (
-    <Paper elevation={3} sx={{ p: 4, maxWidth: 600, mx: 'auto', mt: 4 }}>
-      <Typography variant="h5" component="h2" gutterBottom>
-        Plan Your Safe Route
-      </Typography>
-
-      <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
+    <Paper
+      elevation={0}
+      sx={{
+        p: { xs: 3, sm: 5 },
+        maxWidth: 600,
+        mx: 'auto',
+        backgroundColor: '#fff',
+        border: '1px solid rgba(0,0,0,0.08)',
+      }}
+    >
+      <Box component="form" onSubmit={handleSubmit}>
         <Box sx={{ mb: 3 }}>
           <Autocomplete
             onLoad={(autocomplete) => {
@@ -94,7 +98,7 @@ export const RouteForm: React.FC<RouteFormProps> = ({ onSubmit, isLoading }) => 
           >
             <TextField
               fullWidth
-              label="Start Address"
+              label="From"
               value={formData.startAddress}
               onChange={(e) => setFormData(prev => ({
                 ...prev,
@@ -103,6 +107,12 @@ export const RouteForm: React.FC<RouteFormProps> = ({ onSubmit, isLoading }) => 
               error={!!errors.startAddress}
               helperText={errors.startAddress}
               placeholder="Enter starting point"
+              sx={{
+                '& .MuiInputLabel-root': {
+                  color: '#666',
+                  fontWeight: 500,
+                },
+              }}
             />
           </Autocomplete>
         </Box>
@@ -119,7 +129,7 @@ export const RouteForm: React.FC<RouteFormProps> = ({ onSubmit, isLoading }) => 
           >
             <TextField
               fullWidth
-              label="End Address"
+              label="To"
               value={formData.endAddress}
               onChange={(e) => setFormData(prev => ({
                 ...prev,
@@ -128,14 +138,20 @@ export const RouteForm: React.FC<RouteFormProps> = ({ onSubmit, isLoading }) => 
               error={!!errors.endAddress}
               helperText={errors.endAddress}
               placeholder="Enter destination"
+              sx={{
+                '& .MuiInputLabel-root': {
+                  color: '#666',
+                  fontWeight: 500,
+                },
+              }}
             />
           </Autocomplete>
         </Box>
 
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 4 }}>
           <TextField
             fullWidth
-            label="Journey Date & Time"
+            label="When"
             type="datetime-local"
             value={formData.journeyDateTime}
             onChange={(e) => setFormData(prev => ({
@@ -147,6 +163,12 @@ export const RouteForm: React.FC<RouteFormProps> = ({ onSubmit, isLoading }) => 
             InputLabelProps={{
               shrink: true,
             }}
+            sx={{
+              '& .MuiInputLabel-root': {
+                color: '#666',
+                fontWeight: 500,
+              },
+            }}
           />
         </Box>
 
@@ -156,15 +178,30 @@ export const RouteForm: React.FC<RouteFormProps> = ({ onSubmit, isLoading }) => 
           variant="contained"
           size="large"
           disabled={isLoading}
-          sx={{ mt: 2 }}
+          sx={{
+            mt: 2,
+            py: 1.5,
+            backgroundColor: '#000',
+            color: '#fff',
+            fontSize: '1rem',
+            fontWeight: 500,
+            borderRadius: 2,
+            '&:hover': {
+              backgroundColor: '#333',
+            },
+            '&:disabled': {
+              backgroundColor: '#f5f5f5',
+              color: '#999',
+            },
+          }}
         >
           {isLoading ? (
-            <>
-              <CircularProgress size={20} sx={{ mr: 1 }} />
-              Calculating Risk...
-            </>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <CircularProgress size={20} sx={{ mr: 1.5, color: '#999' }} />
+              <span>Analyzing Route...</span>
+            </Box>
           ) : (
-            'Calculate Risk'
+            'Analyze Risk'
           )}
         </Button>
       </Box>
